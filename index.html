@@ -4,17 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Commerce Hub - Admin Dashboard</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-gray-100 font-sans antialiased">
 
     <div class="flex h-screen overflow-hidden">
-        
         <!-- Sidebar -->
-        <aside class="w-64 bg-slate-900 text-slate-300 hidden md:flex flex-col justify-between">
+        <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col justify-between shrink-0">
             <div>
                 <div class="p-5 text-xl font-bold text-white flex items-center gap-2 border-b border-slate-800">
                     <i class="fa-solid fa-store text-blue-500"></i>
@@ -43,8 +40,6 @@
 
         <!-- Main Content Wrapper -->
         <div class="flex-1 flex flex-col overflow-hidden">
-            
-            <!-- Top Navbar -->
             <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 shadow-sm">
                 <h1 id="page-title" class="text-lg font-semibold text-gray-800">Overview Dashboard</h1>
                 <div class="flex items-center gap-2 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-200">
@@ -53,178 +48,66 @@
                 </div>
             </header>
 
-            <!-- Content Area -->
             <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
-                
-                <!-- 1. Overview Tab -->
                 <div id="tab-overview" class="tab-content space-y-6">
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                            <p class="text-sm text-gray-500 font-medium">Total Users</p>
-                            <h3 class="text-2xl font-bold text-gray-800 mt-1">1,245</h3>
-                            <span class="text-xs text-green-600 font-medium mt-2 inline-block"><i class="fa-solid fa-arrow-up"></i> +12% this week</span>
-                        </div>
-                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                            <p class="text-sm text-gray-500 font-medium">Total Products</p>
-                            <h3 class="text-2xl font-bold text-gray-800 mt-1">348</h3>
-                            <span class="text-xs text-green-600 font-medium mt-2 inline-block"><i class="fa-solid fa-arrow-up"></i> +4 new today</span>
-                        </div>
-                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                            <p class="text-sm text-gray-500 font-medium">Total Deposits</p>
-                            <h3 class="text-2xl font-bold text-gray-800 mt-1">$45,890</h3>
-                            <span class="text-xs text-green-600 font-medium mt-2 inline-block"><i class="fa-solid fa-arrow-up"></i> +8.4%</span>
-                        </div>
-                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                            <p class="text-sm text-gray-500 font-medium">Pending Withdrawals</p>
-                            <h3 class="text-2xl font-bold text-gray-800 mt-1">12</h3>
-                            <span class="text-xs text-amber-600 font-medium mt-2 inline-block"><i class="fa-solid fa-clock"></i> Requires action</span>
-                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm"><p class="text-sm text-gray-500 font-medium">Total Users</p><h3 class="text-2xl font-bold text-gray-800 mt-1">1,245</h3></div>
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm"><p class="text-sm text-gray-500 font-medium">Total Products</p><h3 class="text-2xl font-bold text-gray-800 mt-1">348</h3></div>
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm"><p class="text-sm text-gray-500 font-medium">Total Deposits</p><h3 class="text-2xl font-bold text-gray-800 mt-1">$45,890</h3></div>
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm"><p class="text-sm text-gray-500 font-medium">Pending Withdrawals</p><h3 class="text-2xl font-bold text-gray-800 mt-1">12</h3></div>
                     </div>
                 </div>
 
-                <!-- 2. Users Tab -->
                 <div id="tab-users" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden p-4">
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-bold text-gray-800">User Management</h3>
-                            <button class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-blue-700">Add User</button>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-sm text-gray-600">
-                                <thead class="bg-gray-50 uppercase text-xs text-gray-700 border-b">
-                                    <tr><th class="p-3">Name</th><th class="p-3">Email</th><th class="p-3">Status</th><th class="p-3">Actions</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="border-b"><td class="p-3 font-medium text-gray-800">Aung Aung</td><td class="p-3">aung@gmail.com</td><td class="p-3"><span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs">Active</span></td><td class="p-3"><button class="text-blue-600 hover:underline">Edit</button></td></tr>
-                                    <tr class="border-b"><td class="p-3 font-medium text-gray-800">Mya Mya</td><td class="p-3">mya@gmail.com</td><td class="p-3"><span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-xs">Banned</span></td><td class="p-3"><button class="text-blue-600 hover:underline">Edit</button></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">User Management</h3><p class="text-sm text-gray-500">Users feature list active.</p></div>
                 </div>
-
-                <!-- 3. Products Tab -->
                 <div id="tab-products" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden p-4">
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-bold text-gray-800">Product Catalog</h3>
-                            <button class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-blue-700">Add Product</button>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div class="border rounded-lg p-4 bg-gray-50">
-                                <h4 class="font-bold text-gray-800">Y2K Minimalist Hoodie</h4>
-                                <p class="text-sm text-gray-500">$45.00 - Stock: 24</p>
-                            </div>
-                            <div class="border rounded-lg p-4 bg-gray-50">
-                                <h4 class="font-bold text-gray-800">Classic Denim Jacket</h4>
-                                <p class="text-sm text-gray-500">$65.00 - Stock: 15</p>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">Product Catalog</h3><p class="text-sm text-gray-500">Products feature list active.</p></div>
                 </div>
-
-                <!-- 4. Wallets Tab -->
                 <div id="tab-wallets" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-                        <h3 class="font-bold text-gray-800 mb-3">User Wallet Balances</h3>
-                        <p class="text-sm text-gray-600">Monitor overall user funds, digital asset allocations, and internal ledger adjustments.</p>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">Wallet Balances</h3><p class="text-sm text-gray-500">Wallets feature active.</p></div>
                 </div>
-
-                <!-- 5. Deposits Tab -->
                 <div id="tab-deposits" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-                        <h3 class="font-bold text-gray-800 mb-3">Deposit Requests</h3>
-                        <div class="border rounded-lg p-3 flex justify-between items-center">
-                            <div><p class="font-medium text-sm">User: Kyaw Kyaw</p><p class="text-xs text-gray-500">Amount: $500 (KBZ Pay)</p></div>
-                            <div class="space-x-2"><button class="bg-green-600 text-white px-3 py-1 rounded text-xs">Approve</button><button class="bg-red-600 text-white px-3 py-1 rounded text-xs">Reject</button></div>
-                        </div>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">Deposits</h3><p class="text-sm text-gray-500">Deposits feature active.</p></div>
                 </div>
-
-                <!-- 6. Withdrawals Tab -->
                 <div id="tab-withdrawals" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-                        <h3 class="font-bold text-gray-800 mb-3">Withdrawal Requests</h3>
-                        <div class="border rounded-lg p-3 flex justify-between items-center">
-                            <div><p class="font-medium text-sm">User: Su Su</p><p class="text-xs text-gray-500">Amount: $200 (CB Bank)</p></div>
-                            <div class="space-x-2"><button class="bg-green-600 text-white px-3 py-1 rounded text-xs">Approve</button><button class="bg-red-600 text-white px-3 py-1 rounded text-xs">Reject</button></div>
-                        </div>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">Withdrawals</h3><p class="text-sm text-gray-500">Withdrawals feature active.</p></div>
                 </div>
-
-                <!-- 7. Levels Tab -->
                 <div id="tab-levels" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-                        <h3 class="font-bold text-gray-800 mb-3">Membership Levels & Commissions</h3>
-                        <p class="text-sm text-gray-600">Configure VIP tiers, task rates, and daily limits for platform users.</p>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">Levels</h3><p class="text-sm text-gray-500">Levels feature active.</p></div>
                 </div>
-
-                <!-- 8. Documents Tab -->
                 <div id="tab-documents" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-                        <h3 class="font-bold text-gray-800 mb-3">System Verification Documents</h3>
-                        <p class="text-sm text-gray-600">Review user-submitted ID verifications and certification proofs.</p>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">Documents</h3><p class="text-sm text-gray-500">Documents feature active.</p></div>
                 </div>
-
-                <!-- 9. Slider Tab -->
                 <div id="tab-slider" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-                        <h3 class="font-bold text-gray-800 mb-3">Banner & Promotional Sliders</h3>
-                        <p class="text-sm text-gray-600">Upload and manage active banners displayed on the home page.</p>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">Slider</h3><p class="text-sm text-gray-500">Slider feature active.</p></div>
                 </div>
-
-                <!-- 10. Chats Tab -->
                 <div id="tab-chats" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-                        <h3 class="font-bold text-gray-800 mb-3">Real-time User Chats</h3>
-                        <p class="text-sm text-gray-600">Active message channels between admin and active traders/buyers.</p>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">Chats</h3><p class="text-sm text-gray-500">Chats feature active.</p></div>
                 </div>
-
-                <!-- 11. Customer Service Tab -->
                 <div id="tab-customer-service" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-                        <h3 class="font-bold text-gray-800 mb-3">Customer Support Center</h3>
-                        <p class="text-sm text-gray-600">Resolve inquiries, complaints, and ticket requests from users.</p>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">Support</h3><p class="text-sm text-gray-500">Support feature active.</p></div>
                 </div>
-
-                <!-- 12. Settings Tab -->
                 <div id="tab-settings" class="tab-content hidden space-y-4">
-                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-                        <h3 class="font-bold text-gray-800 mb-3">Platform Configurations</h3>
-                        <p class="text-sm text-gray-600">Manage site parameters, security keys, and admin credentials.</p>
-                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"><h3 class="font-bold text-gray-800 mb-2">Settings</h3><p class="text-sm text-gray-500">Settings feature active.</p></div>
                 </div>
-
             </main>
         </div>
     </div>
 
-    <!-- JavaScript for Tab Switching -->
     <script>
         function switchTab(tabName) {
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(el => el.classList.add('hidden'));
-
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById('tab-' + tabName).classList.remove('hidden');
-
-            const formattedTitle = tabName.charAt(0).toUpperCase() + tabName.slice(1);
-            document.getElementById('page-title').innerText = formattedTitle === 'Overview' ? 'Overview Dashboard' : formattedTitle + ' Management';
-
-            const buttons = document.querySelectorAll('.nav-btn');
-            buttons.forEach(btn => {
+            const title = tabName.charAt(0).toUpperCase() + tabName.slice(1);
+            document.getElementById('page-title').innerText = title === 'Overview' ? 'Overview Dashboard' : title + ' Management';
+            document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-blue-600', 'text-white');
                 btn.classList.add('hover:bg-slate-800');
             });
-
             event.currentTarget.classList.remove('hover:bg-slate-800');
             event.currentTarget.classList.add('bg-blue-600', 'text-white');
         }
     </script>
 </body>
-                                                                                                                                                                                            </html>
+                        </html>
