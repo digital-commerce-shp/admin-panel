@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Commerce Hub - Admin Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside class="w-64 bg-slate-900 text-slate-300 hidden md:flex flex-col justify-between">
+            <div>
+                <div class="p-5 text-xl font-bold text-white flex items-center gap-2 border-b border-slate-800">
+                    <i class="fa-solid fa-store text-blue-500"></i>
+                    <span>Commerce Hub</span>
+                </div>
+                <nav class="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-140px)]">
+                    <button onclick="switchTab('overview')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white transition-all"><i class="fa-solid fa-chart-pie w-5"></i> Overview</button>
+                    <button onclick="switchTab('users')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-users w-5"></i> Users</button>
+                    <button onclick="switchTab('products')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-box w-5"></i> Products</button>
+                    <button onclick="switchTab('wallets')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-wallet w-5"></i> Wallets</button>
+                    <button onclick="switchTab('deposits')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-arrow-down-long w-5"></i> Deposits</button>
+                    <button onclick="switchTab('withdrawals')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-arrow-up-long w-5"></i> Withdrawals</button>
+                    <button onclick="switchTab('levels')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-layer-group w-5"></i> Levels</button>
+                    <button onclick="switchTab('documents')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-file-lines w-5"></i> Documents</button>
+                    <button onclick="switchTab('slider')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-images w-5"></i> Slider</button>
+                    <button onclick="switchTab('chats')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-comments w-5"></i> Chats</button>
+                    <button onclick="switchTab('customer-service')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-headset w-5"></i> Support</button>
+                    <button onclick="switchTab('settings')" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all"><i class="fa-solid fa-gear w-5"></i> Settings</button>
+                </nav>
+            </div>
+            <div class="p-4 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+                <span>Admin: <strong class="text-white">shargyi</strong></span>
+                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            
+            <!-- Top Navbar -->
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 shadow-sm">
+                <div class="flex items-center gap-4">
+                    <h1 id="page-title" class="text-lg font-semibold text-gray-800">Overview Dashboard</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-200">
+                        <div class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs">S</div>
+                        <span class="text-sm font-medium text-gray-700">shargyi</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+                
+                <!-- Overview Tab -->
+                <div id="tab-overview" class="tab-content space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                            <p class="text-sm text-gray-500 font-medium">Total Users</p>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-1">1,245</h3>
+                            <span class="text-xs text-green-600 font-medium mt-2 inline-block"><i class="fa-solid fa-arrow-up"></i> +12% this week</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                            <p class="text-sm text-gray-500 font-medium">Total Products</p>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-1">348</h3>
+                            <span class="text-xs text-green-600 font-medium mt-2 inline-block"><i class="fa-solid fa-arrow-up"></i> +4 new today</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                            <p class="text-sm text-gray-500 font-medium">Total Deposits</p>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-1">$45,890</h3>
+                            <span class="text-xs text-green-600 font-medium mt-2 inline-block"><i class="fa-solid fa-arrow-up"></i> +8.4%</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                            <p class="text-sm text-gray-500 font-medium">Pending Withdrawals</p>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-1">12</h3>
+                            <span class="text-xs text-amber-600 font-medium mt-2 inline-block"><i class="fa-solid fa-clock"></i> Requires action</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <h3 class="text-base font-bold text-gray-800 mb-4">Welcome to Digital Commerce Hub</h3>
+                        <p class="text-sm text-gray-600">You can manage users, products, financial balances, levels, and system settings seamlessly from the sidebar menu.</p>
+                    </div>
+                </div>
+
+                <!-- Users Tab -->
+                <div id="tab-users" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">User Management</div>
+                        <div class="p-6 text-sm text-gray-500">Users list table will be displayed here. (System active & ready)</div>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div id="tab-products" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">Product Catalog</div>
+                        <div class="p-6 text-sm text-gray-500">Manage e-commerce products, prices, and stock inventory here.</div>
+                    </div>
+                </div>
+
+                <!-- Wallets Tab -->
+                <div id="tab-wallets" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">Wallet Balances</div>
+                        <div class="p-6 text-sm text-gray-500">User wallet monitoring and transaction overviews.</div>
+                    </div>
+                </div>
+
+                <!-- Deposits Tab -->
+                <div id="tab-deposits" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">Deposit Requests</div>
+                        <div class="p-6 text-sm text-gray-500">Review and approve user deposit slips.</div>
+                    </div>
+                </div>
+
+                <!-- Withdrawals Tab -->
+                <div id="tab-withdrawals" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">Withdrawal Requests</div>
+                        <div class="p-6 text-sm text-gray-500">Manage payout requests and bank approvals.</div>
+                    </div>
+                </div>
+
+                <!-- Levels Tab -->
+                <div id="tab-levels" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">Membership Levels</div>
+                        <div class="p-6 text-sm text-gray-500">Configure mission levels, commissions, and requirements.</div>
+                    </div>
+                </div>
+
+                <!-- Documents Tab -->
+                <div id="tab-documents" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">System Documents</div>
+                        <div class="p-6 text-sm text-gray-500">Verification records and submitted legal files.</div>
+                    </div>
+                </div>
+
+                <!-- Slider Tab -->
+                <div id="tab-slider" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">Banner & Slider Management</div>
+                        <div class="p-6 text-sm text-gray-500">Manage promotional banners on user interface.</div>
+                    </div>
+                </div>
+
+                <!-- Chats Tab -->
+                <div id="tab-chats" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">User Chats</div>
+                        <div class="p-6 text-sm text-gray-500">Real-time messaging logs with users.</div>
+                    </div>
+                </div>
+
+                <!-- Customer Service Tab -->
+                <div id="tab-customer-service" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">Customer Support</div>
+                        <div class="p-6 text-sm text-gray-500">Support tickets and inquiries management.</div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="tab-settings" class="tab-content hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 font-bold text-gray-800">Platform Settings</div>
+                        <div class="p-6 text-sm text-gray-500">General configurations and security controls.</div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- JavaScript for Tab Switching -->
+    <script>
+        function switchTab(tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(el => el.classList.add('hidden'));
+
+            // Show selected tab content
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+            // Update page title
+            const formattedTitle = tabName.charAt(0).toUpperCase() + tabName.slice(1);
+            document.getElementById('page-title').innerText = formattedTitle === 'Overview' ? 'Overview Dashboard' : formattedTitle + ' Management';
+
+            // Update navigation button active state
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('hover:bg-slate-800');
+            });
+
+            // Highlight current button
+            event.currentTarget.classList.remove('hover:bg-slate-800');
+            event.currentTarget.classList.add('bg-blue-600', 'text-white');
+        }
+    </script>
+</body>
+</html>
